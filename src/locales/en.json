@@ -49,5 +49,50 @@
     "title": "Home",
     "emptyState": "You're not part of a care circle yet.",
     "emptyStateHint": "Create a circle for the person you're caring for, or ask a family member to invite you."
+  },
+  "circles": {
+    "yourCircles": "Your circles",
+    "createButton": "Create a care circle",
+    "createTitle": "New care circle",
+    "createSubtitle": "A circle is the shared space for one person's care — invite family after creating it.",
+    "recipientNameLabel": "Who are you caring for?",
+    "recipientNamePlaceholder": "e.g. Mum, Robert, Grandma Rosa",
+    "consentLabel": "I confirm I have this person's permission (or the legal authority) to store and share their health-related information with the people I invite to this circle.",
+    "consentRequired": "Please confirm you have permission before creating the circle.",
+    "createSubmit": "Create circle",
+    "role": {
+      "owner": "Owner",
+      "editor": "Editor",
+      "viewer": "Viewer"
+    },
+    "members": "Members",
+    "you": "you",
+    "removeMember": "Remove",
+    "removeMemberConfirmTitle": "Remove {{name}}?",
+    "removeMemberConfirmBody": "They will lose access to this circle immediately.",
+    "leaveCircle": "Leave circle",
+    "leaveConfirmTitle": "Leave this circle?",
+    "leaveConfirmBody": "You'll lose access until someone invites you again.",
+    "deleteCircle": "Delete circle",
+    "deleteConfirmTitle": "Delete this circle?",
+    "deleteConfirmBody": "This permanently deletes the circle and everything in it for all members. This cannot be undone.",
+    "invites": "Invites",
+    "inviteRoleEditor": "Editor — can add and change things",
+    "inviteRoleViewer": "Viewer — can only view",
+    "createInvite": "Create invite link",
+    "pendingInvites": "Pending invite links",
+    "inviteExpires": "Expires {{date}}",
+    "copyLink": "Copy link",
+    "copied": "Copied!",
+    "revokeInvite": "Revoke"
+  },
+  "invite": {
+    "title": "You're invited",
+    "body": "You've been invited to join {{name}}'s care circle as {{role}}.",
+    "join": "Join circle",
+    "invalid": "This invite link is no longer valid. Ask your family member to send a new one.",
+    "signUpPrompt": "Create an account or sign in to join.",
+    "goToSignUp": "Create account",
+    "goToSignIn": "Sign in"
   }
 }

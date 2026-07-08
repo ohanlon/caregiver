@@ -8,6 +8,8 @@ export default function AppLayout() {
     <Stack>
       <Stack.Screen name="index" options={{ title: t('home.title') }} />
       <Stack.Screen name="account" options={{ title: t('account.title') }} />
+      <Stack.Screen name="circles/new" options={{ title: t('circles.createTitle') }} />
+      <Stack.Screen name="circles/[id]" options={{ title: '' }} />
     </Stack>
   );
 }

@@ -11,6 +11,9 @@ create table public.profiles (
 
 alter table public.profiles enable row level security;
 
+-- Table privileges are not granted automatically; RLS then narrows row access.
+grant select, update on public.profiles to authenticated;
+
 create policy "Users can view own profile"
   on public.profiles for select
   using ((select auth.uid()) = id);

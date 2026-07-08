@@ -34,6 +34,145 @@ export type Database = {
   }
   public: {
     Tables: {
+      circle_invites: {
+        Row: {
+          accepted_at: string | null
+          accepted_by: string | null
+          circle_id: string
+          created_at: string
+          expires_at: string
+          id: string
+          invited_by: string | null
+          invited_email: string | null
+          role: Database["public"]["Enums"]["circle_role"]
+        }
+        Insert: {
+          accepted_at?: string | null
+          accepted_by?: string | null
+          circle_id: string
+          created_at?: string
+          expires_at?: string
+          id?: string
+          invited_by?: string | null
+          invited_email?: string | null
+          role?: Database["public"]["Enums"]["circle_role"]
+        }
+        Update: {
+          accepted_at?: string | null
+          accepted_by?: string | null
+          circle_id?: string
+          created_at?: string
+          expires_at?: string
+          id?: string
+          invited_by?: string | null
+          invited_email?: string | null
+          role?: Database["public"]["Enums"]["circle_role"]
+        }
+        Relationships: [
+          {
+            foreignKeyName: "circle_invites_circle_id_fkey"
+            columns: ["circle_id"]
+            isOneToOne: false
+            referencedRelation: "circles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      circle_members: {
+        Row: {
+          circle_id: string
+          created_at: string
+          role: Database["public"]["Enums"]["circle_role"]
+          user_id: string
+        }
+        Insert: {
+          circle_id: string
+          created_at?: string
+          role?: Database["public"]["Enums"]["circle_role"]
+          user_id: string
+        }
+        Update: {
+          circle_id?: string
+          created_at?: string
+          role?: Database["public"]["Enums"]["circle_role"]
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "circle_members_circle_id_fkey"
+            columns: ["circle_id"]
+            isOneToOne: false
+            referencedRelation: "circles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "circle_members_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      circles: {
+        Row: {
+          created_at: string
+          created_by: string | null
+          id: string
+          recipient_name: string
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          recipient_name: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          recipient_name?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      consent_records: {
+        Row: {
+          circle_id: string | null
+          consent_type: string
+          granted_at: string
+          id: string
+          policy_version: string
+          user_id: string
+        }
+        Insert: {
+          circle_id?: string | null
+          consent_type: string
+          granted_at?: string
+          id?: string
+          policy_version?: string
+          user_id: string
+        }
+        Update: {
+          circle_id?: string | null
+          consent_type?: string
+          granted_at?: string
+          id?: string
+          policy_version?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "consent_records_circle_id_fkey"
+            columns: ["circle_id"]
+            isOneToOne: false
+            referencedRelation: "circles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       profiles: {
         Row: {
           created_at: string
@@ -63,10 +202,26 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      accept_invite: { Args: { p_invite_id: string }; Returns: string }
+      create_circle: { Args: { p_recipient_name: string }; Returns: string }
       delete_account: { Args: never; Returns: undefined }
+      get_invite: {
+        Args: { p_invite_id: string }
+        Returns: {
+          is_valid: boolean
+          recipient_name: string
+          role: Database["public"]["Enums"]["circle_role"]
+        }[]
+      }
+      is_circle_member: { Args: { p_circle_id: string }; Returns: boolean }
+      member_role: {
+        Args: { p_circle_id: string }
+        Returns: Database["public"]["Enums"]["circle_role"]
+      }
+      shares_circle_with: { Args: { p_user_id: string }; Returns: boolean }
     }
     Enums: {
-      [_ in never]: never
+      circle_role: "owner" | "editor" | "viewer"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -196,6 +351,9 @@ export const Constants = {
     Enums: {},
   },
   public: {
-    Enums: {},
+    Enums: {
+      circle_role: ["owner", "editor", "viewer"],
+    },
   },
 } as const
+

@@ -7,6 +7,7 @@ import { ThemedView } from '@/components/themed-view';
 import { Button } from '@/components/ui/button';
 import { MaxContentWidth, Spacing } from '@/constants/theme';
 import { useAuth } from '@/features/auth/auth-provider';
+import { confirmAction } from '@/lib/confirm';
 import { supabase } from '@/lib/supabase';
 
 export default function AccountScreen() {
@@ -15,17 +16,13 @@ export default function AccountScreen() {
   const [deleting, setDeleting] = useState(false);
 
   function confirmDelete() {
-    if (Platform.OS === 'web') {
-      // Alert.alert is a no-op on web
-      if (window.confirm(`${t('account.deleteConfirmTitle')}\n\n${t('account.deleteConfirmBody')}`)) {
-        deleteAccount();
-      }
-      return;
-    }
-    Alert.alert(t('account.deleteConfirmTitle'), t('account.deleteConfirmBody'), [
-      { text: t('common.cancel'), style: 'cancel' },
-      { text: t('account.deleteConfirmAction'), style: 'destructive', onPress: deleteAccount },
-    ]);
+    confirmAction({
+      title: t('account.deleteConfirmTitle'),
+      body: t('account.deleteConfirmBody'),
+      actionLabel: t('account.deleteConfirmAction'),
+      cancelLabel: t('common.cancel'),
+      onConfirm: deleteAccount,
+    });
   }
 
   async function deleteAccount() {
