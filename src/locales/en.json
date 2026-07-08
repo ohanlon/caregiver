@@ -1,0 +1,53 @@
+{
+  "common": {
+    "appName": "Caregiver",
+    "loading": "Loading…",
+    "cancel": "Cancel",
+    "save": "Save",
+    "error": "Something went wrong. Please try again."
+  },
+  "auth": {
+    "signIn": {
+      "title": "Welcome back",
+      "subtitle": "Sign in to see your family's care plan",
+      "submit": "Sign in",
+      "noAccount": "New here?",
+      "goToSignUp": "Create an account"
+    },
+    "signUp": {
+      "title": "Create your account",
+      "subtitle": "Coordinate care with your family in one place",
+      "submit": "Create account",
+      "hasAccount": "Already have an account?",
+      "goToSignIn": "Sign in",
+      "legalNotice": "By creating an account you agree to our Terms of Service and Privacy Policy."
+    },
+    "fields": {
+      "displayName": "Your name",
+      "displayNamePlaceholder": "e.g. Maria",
+      "email": "Email",
+      "emailPlaceholder": "you@example.com",
+      "password": "Password",
+      "passwordPlaceholder": "At least 8 characters"
+    },
+    "errors": {
+      "invalidCredentials": "That email and password combination doesn't match.",
+      "emailTaken": "An account with this email already exists.",
+      "weakPassword": "Password must be at least 8 characters.",
+      "missingFields": "Please fill in all fields."
+    },
+    "signOut": "Sign out"
+  },
+  "account": {
+    "title": "Account",
+    "deleteAccount": "Delete account",
+    "deleteConfirmTitle": "Delete your account?",
+    "deleteConfirmBody": "This permanently deletes your account and removes you from all care circles. This cannot be undone.",
+    "deleteConfirmAction": "Delete permanently"
+  },
+  "home": {
+    "title": "Home",
+    "emptyState": "You're not part of a care circle yet.",
+    "emptyStateHint": "Create a circle for the person you're caring for, or ask a family member to invite you."
+  }
+}
